@@ -1,0 +1,31 @@
+schema_version: "1.0.0"
+kind: module
+module_type: rituals
+metadata:
+  id: template_rituals
+  name: Template Rituals Module
+  version: "0.1.0"
+  description: A neutral rituals module template.
+  authors: ["template_team"]
+  license: CC-BY-4.0
+  tags: ["template", "rituals"]
+content:
+  rituals:
+    - id: daily_reflection
+      name: Daily Reflection
+      intent: "Encourage self-review and gentle accountability."
+      steps:
+        - "Find a quiet space."
+        - "Review one action to improve and one to repeat."
+      participants: ["self"]
+      duration_minutes: 10
+      artifacts: ["journal"]
+      safety_notes: ["Stop if distress increases."]
+      consent_required: true
+      guardrails: ["Optional participation", "No public disclosure required"]
+      triggers: ["adhoc"]
+  scheduling:
+    - ritual_id: daily_reflection
+      type: rule
+      value: "daily"
+      timezone: "UTC"

@@ -1,0 +1,21 @@
+schema_version: "1.0.0"
+kind: module
+module_type: psychology
+metadata:
+  id: template_psychology
+  name: Template Psychology Module
+  version: "0.1.0"
+  description: A neutral psychology module template.
+  authors: ["template_team"]
+  license: CC-BY-4.0
+  tags: ["template", "psychology"]
+content:
+  purpose_vectors:
+    meaning: 6
+    belonging: 6
+    grief: 3
+    discipline: 4
+    hope: 5
+  practices_supported: ["journaling", "meditation", "discussion"]
+  boundaries: "No promises of medical or supernatural outcomes."
+  disclaimers: "Participation is voluntary and non-therapeutic."

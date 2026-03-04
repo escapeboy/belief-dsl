@@ -1,0 +1,16 @@
+schema_version: "1.0.0"
+kind: module
+module_type: governance
+metadata:
+  id: template_governance
+  name: Template Governance Module
+  version: "0.1.0"
+  description: A neutral governance module template.
+  authors: ["template_team"]
+  license: CC-BY-4.0
+  tags: ["template", "governance"]
+content:
+  decision_model: council
+  accountability_mechanisms: ["public minutes", "term limits"]
+  safeguards: ["recall process", "anti-coercion policy"]
+  amendment_process: "Two-thirds council vote after public review."

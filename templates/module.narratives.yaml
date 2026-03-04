@@ -1,0 +1,20 @@
+schema_version: "1.0.0"
+kind: module
+module_type: narratives
+metadata:
+  id: template_narratives
+  name: Template Narratives Module
+  version: "0.1.0"
+  description: A neutral narratives module template.
+  authors: ["template_team"]
+  license: CC-BY-4.0
+  tags: ["template", "narratives"]
+content:
+  narratives:
+    - id: map_and_road
+      title: The Map and the Road
+      type: parable
+      themes: ["humility", "learning"]
+      associated_values: ["curiosity", "care"]
+      usage_context: ["teaching", "orientation"]
+      content: "A group learns that a map is useful only when compared with the road, reminding them to revise assumptions with care."

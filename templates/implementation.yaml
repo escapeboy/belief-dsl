@@ -1,0 +1,70 @@
+schema_version: "1.0.0"
+kind: implementation
+metadata:
+  id: template_minimal
+  name: Template Minimal Implementation
+  version: "0.1.0"
+  description: A minimal, neutral implementation template.
+  authors: ["template_team"]
+  license: CC-BY-4.0
+  tags: ["template", "minimal"]
+profile:
+  name: strict
+  mode: strict
+  constraints:
+    - no coercive participation
+validation:
+  level: baseline
+  enforce_profile: true
+core_worldview:
+  stance: agnostic
+  claims:
+    - statement: "Reality is uncertain and open to inquiry."
+      confidence: 0.5
+      evidence_type: philosophical
+      falsifiable: false
+  unknowns:
+    - "Ultimate origins"
+ethics:
+  axioms: ["Participation requires consent."]
+  virtues: ["honesty", "patience"]
+  prohibitions: ["coercion"]
+  duties: ["repair harm when possible"]
+  conflict_resolution: rule_based
+  update_policy:
+    method: scheduled_review
+    cadence: "annual"
+rituals:
+  rituals: []
+  scheduling: []
+narratives:
+  narratives: []
+community:
+  membership_states: ["observer", "member"]
+  onboarding_steps: ["welcome session", "values review"]
+  roles: []
+  inclusivity_policy: "Open to all who accept consent and non-harm."
+  conflict_resolution_procedure: "Mediation followed by council review."
+governance:
+  decision_model: council
+  accountability_mechanisms: ["public minutes"]
+  safeguards: ["recall process", "anti-coercion policy"]
+  amendment_process: "Two-thirds council vote after public review."
+psychology:
+  purpose_vectors:
+    meaning: 6
+    belonging: 6
+    grief: 3
+    discipline: 4
+    hope: 5
+  practices_supported: ["journaling", "discussion"]
+  boundaries: "No promises of medical or supernatural outcomes."
+  disclaimers: "Participation is voluntary and non-therapeutic."
+safety_policy:
+  prohibited_practices: ["physical harm", "financial coercion"]
+  consent_policy: "Affirmative consent required for all rituals."
+  reporting_process: "Anonymous form or direct contact with safety lead."
+  escalation_process: "Independent review panel and documented outcomes."
+  coercion_risk_checklist:
+    - "No threats or penalties for exit"
+    - "No isolation from external relationships"

@@ -1,0 +1,20 @@
+schema_version: "1.0.0"
+kind: module
+module_type: ethics
+metadata:
+  id: template_ethics
+  name: Template Ethics Module
+  version: "0.1.0"
+  description: A neutral ethics module template.
+  authors: ["template_team"]
+  license: CC-BY-4.0
+  tags: ["template", "ethics"]
+content:
+  axioms: ["Consent is required for participation."]
+  virtues: ["honesty", "patience", "care"]
+  prohibitions: ["coercion", "deception"]
+  duties: ["repair harm when possible"]
+  conflict_resolution: rule_based
+  update_policy:
+    method: scheduled_review
+    cadence: "annual"

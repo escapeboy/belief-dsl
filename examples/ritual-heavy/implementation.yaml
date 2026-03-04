@@ -1,0 +1,135 @@
+schema_version: "1.0.0"
+kind: implementation
+metadata:
+  id: ritual_heavy
+  name: Ritual Heavy
+  version: "0.1.0"
+  description: A fictional implementation emphasizing a rich ritual schedule.
+  authors: ["example_team"]
+  license: CC-BY-4.0
+  tags: ["rituals", "fictional", "schedule"]
+profile:
+  name: strict
+  mode: strict
+  constraints:
+    - no coercive participation
+validation:
+  level: baseline
+  enforce_profile: true
+core_worldview:
+  stance: fictionalized
+  claims:
+    - statement: "Ritual cycles help communities align with shared values and mutual care."
+      confidence: 0.6
+      evidence_type: experiential
+      falsifiable: false
+  unknowns:
+    - "Origins of the community's core symbols"
+ethics:
+  axioms: ["Consent and care are required in all practices."]
+  virtues: ["patience", "generosity", "steadiness"]
+  prohibitions: ["coercion", "public humiliation"]
+  duties: ["support newcomers", "repair harm when possible"]
+  conflict_resolution: case_based
+  update_policy:
+    method: scheduled_review
+    cadence: "annual"
+rituals:
+  rituals:
+    - id: dawn_greeting
+      name: Dawn Greeting
+      intent: "Begin the day with gratitude and shared intent."
+      steps:
+        - "Gather or reflect individually."
+        - "State one intention for care."
+      participants: ["members"]
+      duration_minutes: 15
+      artifacts: ["token"]
+      safety_notes: ["Participation is optional."]
+      consent_required: true
+      guardrails: ["No mandatory sharing", "Respect privacy"]
+      triggers: ["calendar_event"]
+    - id: weekly_circle
+      name: Weekly Circle
+      intent: "Reinforce belonging and shared values."
+      steps:
+        - "Opening silence."
+        - "Shared check-ins."
+        - "Community announcements."
+      participants: ["members", "facilitator"]
+      duration_minutes: 60
+      artifacts: ["circle cloth"]
+      safety_notes: ["No pressure to disclose personal details."]
+      consent_required: true
+      guardrails: ["Confidentiality", "Respect boundaries"]
+      triggers: ["calendar_event"]
+    - id: seasonal_renewal
+      name: Seasonal Renewal
+      intent: "Mark seasonal change with service and reflection."
+      steps:
+        - "Community service project."
+        - "Shared meal and reflection."
+      participants: ["members", "service_lead"]
+      duration_minutes: 180
+      artifacts: ["service kit", "shared meal"]
+      safety_notes: ["Service tasks must be safe and accessible."]
+      consent_required: true
+      guardrails: ["No unsafe labor", "Accessibility accommodations"]
+      triggers: ["calendar_event"]
+  scheduling:
+    - ritual_id: dawn_greeting
+      type: rule
+      value: "daily"
+      timezone: "UTC"
+    - ritual_id: weekly_circle
+      type: rule
+      value: "weekly"
+      timezone: "UTC"
+    - ritual_id: seasonal_renewal
+      type: rule
+      value: "quarterly"
+      timezone: "UTC"
+narratives:
+  narratives:
+    - id: the_circle
+      title: The Circle of Care
+      type: allegory
+      themes: ["belonging", "responsibility"]
+      associated_values: ["care", "steadiness"]
+      usage_context: ["ritual", "teaching"]
+      content: "A circle stays strong when each person holds their space with gentleness and reliability."
+community:
+  membership_states: ["observer", "participant", "member"]
+  onboarding_steps: ["welcome session", "ritual orientation"]
+  roles:
+    - id: facilitator
+      name: Facilitator
+      responsibilities: ["guide rituals", "ensure consent"]
+    - id: service_lead
+      name: Service Lead
+      responsibilities: ["organize service projects", "track safety"]
+  inclusivity_policy: "Open to all who accept consent, non-harm, and respectful participation."
+  conflict_resolution_procedure: "Mediation followed by council review if unresolved."
+governance:
+  decision_model: rotating_steward
+  accountability_mechanisms: ["public minutes", "term limits"]
+  safeguards: ["recall process", "anti-coercion policy"]
+  amendment_process: "Two-thirds steward council vote after public review."
+psychology:
+  purpose_vectors:
+    meaning: 7
+    belonging: 8
+    grief: 4
+    discipline: 5
+    hope: 7
+  practices_supported: ["meditation", "service", "discussion"]
+  boundaries: "No promises of medical or supernatural outcomes."
+  disclaimers: "Participation is voluntary and non-therapeutic."
+safety_policy:
+  prohibited_practices: ["physical harm", "financial coercion"]
+  consent_policy: "Affirmative consent required for all rituals."
+  reporting_process: "Anonymous form or direct contact with safety lead."
+  escalation_process: "Independent review panel and documented outcomes."
+  coercion_risk_checklist:
+    - "No threats or penalties for exit"
+    - "No isolation from external relationships"

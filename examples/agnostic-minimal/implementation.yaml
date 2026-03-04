@@ -1,0 +1,81 @@
+schema_version: "1.0.0"
+kind: implementation
+metadata:
+  id: agnostic_minimal
+  name: Agnostic Minimal
+  version: "0.1.0"
+  description: A minimal, uncertainty-forward fictional implementation.
+  authors: ["example_team"]
+  license: CC-BY-4.0
+  tags: ["agnostic", "minimal", "fictional"]
+profile:
+  name: lite
+  mode: lite
+  constraints:
+    - no coercive participation
+validation:
+  level: baseline
+  enforce_profile: true
+core_worldview:
+  stance: agnostic
+  claims:
+    - statement: "The nature of reality is uncertain and open to inquiry."
+      confidence: 0.3
+      evidence_type: philosophical
+      falsifiable: false
+  unknowns:
+    - "Ultimate origins"
+    - "Purpose beyond human meaning"
+ethics:
+  axioms: ["Participation requires consent."]
+  virtues: ["honesty", "care"]
+  prohibitions: ["coercion"]
+  duties: ["repair harm when possible"]
+  conflict_resolution: rule_based
+  update_policy:
+    method: scheduled_review
+    cadence: "annual"
+rituals:
+  rituals: []
+  scheduling: []
+narratives:
+  narratives:
+    - id: open_horizon
+      title: The Open Horizon
+      type: parable
+      themes: ["humility", "inquiry"]
+      associated_values: ["curiosity", "care"]
+      usage_context: ["orientation"]
+      content: "A traveler learns to walk without certainty, using questions as lanterns and treating each answer as provisional."
+community:
+  membership_states: ["observer", "member"]
+  onboarding_steps: ["welcome session", "values review"]
+  roles:
+    - id: host
+      name: Host
+      responsibilities: ["welcome newcomers", "explain consent norms"]
+  inclusivity_policy: "Open to all who accept consent and non-harm."
+  conflict_resolution_procedure: "Mediation followed by council review if needed."
+governance:
+  decision_model: council
+  accountability_mechanisms: ["public minutes"]
+  safeguards: ["recall process", "anti-coercion policy"]
+  amendment_process: "Two-thirds council vote after public review."
+psychology:
+  purpose_vectors:
+    meaning: 5
+    belonging: 5
+    grief: 4
+    discipline: 3
+    hope: 5
+  practices_supported: ["journaling", "discussion"]
+  boundaries: "No promises of medical or supernatural outcomes."
+  disclaimers: "Participation is voluntary and non-therapeutic."
+safety_policy:
+  prohibited_practices: ["physical harm", "financial coercion"]
+  consent_policy: "Affirmative consent required for all activities."
+  reporting_process: "Anonymous form or direct contact with safety lead."
+  escalation_process: "Independent review panel and documented outcomes."
+  coercion_risk_checklist:
+    - "No threats or penalties for exit"
+    - "No isolation from external relationships"

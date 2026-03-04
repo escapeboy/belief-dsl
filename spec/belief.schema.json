@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/belief.schema.json",
+  "title": "Belief DSL Schema",
+  "type": "object",
+  "required": ["schema_version", "kind"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "kind": {"type": "string", "enum": ["implementation", "module"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "implementation"}}},
+      "then": {"$ref": "#/$defs/implementation"}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "module"}}},
+      "then": {"$ref": "#/$defs/module"}
+    }
+  ],
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "version", "description", "authors", "license", "tags"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name": {"type": "string", "minLength": 2},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "description": {"type": "string", "minLength": 10},
+        "authors": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 2}},
+        "license": {"type": "string", "minLength": 2},
+        "tags": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 2}}
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "mode", "constraints"],
+      "properties": {
+        "name": {"type": "string", "minLength": 2},
+        "mode": {"type": "string", "enum": ["strict", "lite", "youth_safe", "custom"]},
+        "constraints": {"type": "array", "items": {"type": "string", "minLength": 3}}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "enforce_profile"],
+      "properties": {
+        "level": {"type": "string", "enum": ["baseline", "strict"]},
+        "enforce_profile": {"type": "boolean"},
+        "extra_checks": {"type": "array", "items": {"type": "string", "minLength": 3}}
+      }
+    },
+    "core_worldview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stance", "claims", "unknowns"],
+      "properties": {
+        "stance": {"type": "string", "enum": ["theistic", "deistic", "non_theistic", "agnostic", "fictionalized", "other"]},
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/claim"}
+        },
+        "unknowns": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "confidence", "evidence_type", "falsifiable"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 10},
+        "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "evidence_type": {"type": "string", "enum": ["empirical", "experiential", "philosophical", "mythic", "speculative", "fictional", "other"]},
+        "falsifiable": {"type": "boolean"}
+      }
+    },
+    "ethics_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["axioms", "virtues", "prohibitions", "duties", "conflict_resolution", "update_policy"],
+      "properties": {
+        "axioms": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "virtues": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "prohibitions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "duties": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "conflict_resolution": {"type": "string", "enum": ["hierarchy", "consensus", "rule_based", "case_based", "authority", "hybrid"]},
+        "update_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "cadence"],
+          "properties": {
+            "method": {"type": "string", "enum": ["council_vote", "consensus", "steward_update", "community_referendum", "scheduled_review"]},
+            "cadence": {"type": "string", "minLength": 3}
+          }
+        }
+      }
+    },
+    "rituals_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rituals", "scheduling"],
+      "properties": {
+        "rituals": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/ritual"}
+        },
+        "scheduling": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/ritual_schedule"}
+        }
+      }
+    },
+    "ritual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "intent", "steps", "participants", "duration_minutes", "artifacts", "safety_notes", "consent_required", "guardrails", "triggers"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name": {"type": "string", "minLength": 3},
+        "intent": {"type": "string", "minLength": 5},
+        "steps": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "participants": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 2}},
+        "duration_minutes": {"type": "integer", "minimum": 1},
+        "artifacts": {"type": "array", "items": {"type": "string", "minLength": 2}},
+        "safety_notes": {"type": "array", "items": {"type": "string", "minLength": 3}},
+        "consent_required": {"type": "boolean"},
+        "guardrails": {"type": "array", "items": {"type": "string", "minLength": 3}},
+        "triggers": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["lifecycle_event", "calendar_event", "adhoc"]}}
+      }
+    },
+    "ritual_schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ritual_id", "type", "value"],
+      "properties": {
+        "ritual_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "type": {"type": "string", "enum": ["cron", "rule"]},
+        "value": {"type": "string", "minLength": 3},
+        "timezone": {"type": "string", "minLength": 3}
+      }
+    },
+    "narratives_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["narratives"],
+      "properties": {
+        "narratives": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/narrative"}
+        }
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "type", "themes", "associated_values", "usage_context", "content"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "title": {"type": "string", "minLength": 3},
+        "type": {"type": "string", "enum": ["myth", "parable", "cautionary", "origin", "history", "allegory", "instruction", "other"]},
+        "themes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "associated_values": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "usage_context": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "content": {"type": "string", "minLength": 20, "maxLength": 300}
+      }
+    },
+    "community_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["membership_states", "onboarding_steps", "roles", "inclusivity_policy", "conflict_resolution_procedure"],
+      "properties": {
+        "membership_states": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 2}},
+        "onboarding_steps": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "roles": {"type": "array", "items": {"$ref": "#/$defs/role"}},
+        "inclusivity_policy": {"type": "string", "minLength": 10},
+        "conflict_resolution_procedure": {"type": "string", "minLength": 10}
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "responsibilities"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name": {"type": "string", "minLength": 3},
+        "responsibilities": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}}
+      }
+    },
+    "governance_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_model", "accountability_mechanisms", "safeguards", "amendment_process"],
+      "properties": {
+        "decision_model": {"type": "string", "enum": ["council", "consensus", "vote", "rotating_steward", "delegated", "hybrid"]},
+        "accountability_mechanisms": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "safeguards": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "amendment_process": {"type": "string", "minLength": 10}
+      }
+    },
+    "psychology_content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose_vectors", "practices_supported", "boundaries", "disclaimers"],
+      "properties": {
+        "purpose_vectors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["meaning", "belonging", "grief", "discipline", "hope"],
+          "properties": {
+            "meaning": {"type": "integer", "minimum": 0, "maximum": 10},
+            "belonging": {"type": "integer", "minimum": 0, "maximum": 10},
+            "grief": {"type": "integer", "minimum": 0, "maximum": 10},
+            "discipline": {"type": "integer", "minimum": 0, "maximum": 10},
+            "hope": {"type": "integer", "minimum": 0, "maximum": 10}
+          }
+        },
+        "practices_supported": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "enum": ["journaling", "meditation", "service", "discussion", "study", "art", "movement", "silence", "mentorship"]}
+        },
+        "boundaries": {"type": "string", "minLength": 10},
+        "disclaimers": {"type": "string", "minLength": 10}
+      }
+    },
+    "safety_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prohibited_practices", "consent_policy", "reporting_process", "escalation_process", "coercion_risk_checklist"],
+      "properties": {
+        "prohibited_practices": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+        "consent_policy": {"type": "string", "minLength": 10},
+        "reporting_process": {"type": "string", "minLength": 10},
+        "escalation_process": {"type": "string", "minLength": 10},
+        "coercion_risk_checklist": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 5}}
+      }
+    },
+    "symbolic_systems": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbols", "artifacts"],
+      "properties": {
+        "symbols": {"type": "array", "items": {"$ref": "#/$defs/symbol"}},
+        "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}}
+      }
+    },
+    "symbol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "meaning", "usage_constraints"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name": {"type": "string", "minLength": 2},
+        "meaning": {"type": "string", "minLength": 5},
+        "usage_constraints": {"type": "array", "items": {"type": "string", "minLength": 3}}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "purpose", "constraints"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "name": {"type": "string", "minLength": 2},
+        "purpose": {"type": "string", "minLength": 5},
+        "constraints": {"type": "array", "items": {"type": "string", "minLength": 3}}
+      }
+    },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strings": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[a-z]{2}(-[A-Z]{2})?$"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          }
+        }
+      }
+    },
+    "module_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": {"type": "string", "minLength": 3},
+        "overrides": {"type": "object"}
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "metadata",
+        "profile",
+        "validation",
+        "core_worldview",
+        "ethics",
+        "rituals",
+        "narratives",
+        "community",
+        "governance",
+        "psychology",
+        "safety_policy"
+      ],
+      "properties": {
+        "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "kind": {"const": "implementation"},
+        "metadata": {"$ref": "#/$defs/metadata"},
+        "profile": {"$ref": "#/$defs/profile"},
+        "validation": {"$ref": "#/$defs/validation"},
+        "core_worldview": {"$ref": "#/$defs/core_worldview"},
+        "ethics": {
+          "oneOf": [
+            {"$ref": "#/$defs/ethics_content"},
+            {"$ref": "#/$defs/module_ref"}
+          ]
+        },
+        "rituals": {
+          "oneOf": [
+            {"$ref": "#/$defs/rituals_content"},
+            {"$ref": "#/$defs/module_ref"}
+          ]
+        },
+        "narratives": {
+          "oneOf": [
+            {"$ref": "#/$defs/narratives_content"},
+            {"$ref": "#/$defs/module_ref"}
+          ]
+        },
+        "community": {
+          "oneOf": [
+            {"$ref": "#/$defs/community_content"},
+            {"$ref": "#/$defs/module_ref"}
+          ]
+        },
+        "governance": {
+          "oneOf": [
+            {"$ref": "#/$defs/governance_content"},
+            {"$ref": "#/$defs/module_ref"}
+          ]
+        },
+        "psychology": {
+          "oneOf": [
+            {"$ref": "#/$defs/psychology_content"},
+            {"$ref": "#/$defs/module_ref"}
+          ]
+        },
+        "safety_policy": {"$ref": "#/$defs/safety_policy"},
+        "symbolic_systems": {"$ref": "#/$defs/symbolic_systems"},
+        "localization": {"$ref": "#/$defs/localization"}
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "kind", "module_type", "metadata", "content"],
+      "properties": {
+        "schema_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "kind": {"const": "module"},
+        "module_type": {"type": "string", "enum": ["ethics", "rituals", "narratives", "community", "governance", "psychology"]},
+        "metadata": {"$ref": "#/$defs/metadata"},
+        "content": {
+          "oneOf": [
+            {"$ref": "#/$defs/ethics_content"},
+            {"$ref": "#/$defs/rituals_content"},
+            {"$ref": "#/$defs/narratives_content"},
+            {"$ref": "#/$defs/community_content"},
+            {"$ref": "#/$defs/governance_content"},
+            {"$ref": "#/$defs/psychology_content"}
+          ]
+        }
+      }
+    }
+  }
+}

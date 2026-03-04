@@ -1,0 +1,20 @@
+schema_version: "1.0.0"
+kind: module
+module_type: community
+metadata:
+  id: template_community
+  name: Template Community Module
+  version: "0.1.0"
+  description: A neutral community module template.
+  authors: ["template_team"]
+  license: CC-BY-4.0
+  tags: ["template", "community"]
+content:
+  membership_states: ["observer", "participant", "member"]
+  onboarding_steps: ["welcome session", "values review"]
+  roles:
+    - id: facilitator
+      name: Facilitator
+      responsibilities: ["guide discussions", "ensure consent"]
+  inclusivity_policy: "Open to all who accept consent, non-harm, and respectful dialogue."
+  conflict_resolution_procedure: "Mediation first, followed by council review if unresolved."

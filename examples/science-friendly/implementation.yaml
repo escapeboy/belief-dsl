@@ -1,0 +1,99 @@
+schema_version: "1.0.0"
+kind: implementation
+metadata:
+  id: science_friendly
+  name: Science Friendly
+  version: "0.1.0"
+  description: A fictional, non-supernatural implementation emphasizing inquiry.
+  authors: ["example_team"]
+  license: CC-BY-4.0
+  tags: ["science", "fictional", "inquiry"]
+profile:
+  name: strict
+  mode: strict
+  constraints:
+    - evidence-aware claims
+    - no coercive participation
+validation:
+  level: baseline
+  enforce_profile: true
+core_worldview:
+  stance: non_theistic
+  claims:
+    - statement: "Models of reality should be revised in light of evidence and shared critique."
+      confidence: 0.7
+      evidence_type: empirical
+      falsifiable: true
+  unknowns:
+    - "Full scope of the universe"
+ethics:
+  axioms: ["Honesty about uncertainty is required."]
+  virtues: ["curiosity", "humility", "care"]
+  prohibitions: ["deception", "coercion"]
+  duties: ["share evidence responsibly", "repair harm when possible"]
+  conflict_resolution: rule_based
+  update_policy:
+    method: scheduled_review
+    cadence: "semiannual"
+rituals:
+  rituals:
+    - id: model_update
+      name: Model Update
+      intent: "Review and revise shared claims based on evidence."
+      steps:
+        - "Present recent observations."
+        - "Discuss revisions and uncertainties."
+        - "Record changes in the community log."
+      participants: ["members", "facilitator"]
+      duration_minutes: 60
+      artifacts: ["shared log", "whiteboard"]
+      safety_notes: ["No public shaming during critique."]
+      consent_required: true
+      guardrails: ["Respectful critique", "No forced disclosure"]
+      triggers: ["calendar_event"]
+  scheduling:
+    - ritual_id: model_update
+      type: rule
+      value: "monthly"
+      timezone: "UTC"
+narratives:
+  narratives:
+    - id: map_and_road
+      title: The Map and the Road
+      type: parable
+      themes: ["learning", "humility"]
+      associated_values: ["curiosity", "care"]
+      usage_context: ["teaching", "orientation"]
+      content: "A group learns that a map is useful only when compared with the road, reminding them to revise assumptions with care."
+community:
+  membership_states: ["observer", "member"]
+  onboarding_steps: ["welcome session", "evidence norms review"]
+  roles:
+    - id: facilitator
+      name: Facilitator
+      responsibilities: ["guide discussions", "ensure consent"]
+  inclusivity_policy: "Open to all who accept consent and respectful inquiry."
+  conflict_resolution_procedure: "Mediation followed by council review if unresolved."
+governance:
+  decision_model: council
+  accountability_mechanisms: ["public minutes", "term limits"]
+  safeguards: ["recall process", "anti-coercion policy"]
+  amendment_process: "Two-thirds council vote after public review."
+psychology:
+  purpose_vectors:
+    meaning: 6
+    belonging: 5
+    grief: 3
+    discipline: 5
+    hope: 6
+  practices_supported: ["study", "discussion", "journaling"]
+  boundaries: "No promises of medical or supernatural outcomes."
+  disclaimers: "Participation is voluntary and non-therapeutic."
+safety_policy:
+  prohibited_practices: ["physical harm", "financial coercion"]
+  consent_policy: "Affirmative consent required for all activities."
+  reporting_process: "Anonymous form or direct contact with safety lead."
+  escalation_process: "Independent review panel and documented outcomes."
+  coercion_risk_checklist:
+    - "No threats or penalties for exit"
+    - "No isolation from external relationships"

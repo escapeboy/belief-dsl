@@ -1,0 +1,101 @@
+schema_version: "1.0.0"
+kind: implementation
+metadata:
+  id: community_first
+  name: Community First
+  version: "0.1.0"
+  description: A fictional implementation emphasizing governance and conflict resolution.
+  authors: ["example_team"]
+  license: CC-BY-4.0
+  tags: ["community", "governance", "fictional"]
+profile:
+  name: youth_safe
+  mode: youth_safe
+  constraints:
+    - no coercive participation
+    - enhanced reporting access
+validation:
+  level: strict
+  enforce_profile: true
+core_worldview:
+  stance: non_theistic
+  claims:
+    - statement: "Community care and transparent governance create resilient belonging."
+      confidence: 0.6
+      evidence_type: experiential
+      falsifiable: false
+  unknowns:
+    - "Best long-term governance models"
+ethics:
+  axioms: ["Care and consent guide all decisions."]
+  virtues: ["fairness", "patience", "care"]
+  prohibitions: ["coercion", "retaliation"]
+  duties: ["protect vulnerable members", "repair harm when possible"]
+  conflict_resolution: consensus
+  update_policy:
+    method: community_referendum
+    cadence: "annual"
+rituals:
+  rituals:
+    - id: monthly_checkin
+      name: Monthly Check-In
+      intent: "Support shared accountability and care."
+      steps:
+        - "Share community updates."
+        - "Invite concerns or needs."
+      participants: ["members", "facilitator"]
+      duration_minutes: 45
+      artifacts: ["community log"]
+      safety_notes: ["No pressure to disclose personal details."]
+      consent_required: true
+      guardrails: ["Confidentiality", "Respect boundaries"]
+      triggers: ["calendar_event"]
+  scheduling:
+    - ritual_id: monthly_checkin
+      type: rule
+      value: "monthly"
+      timezone: "UTC"
+narratives:
+  narratives:
+    - id: the_bridge
+      title: The Bridge of Trust
+      type: cautionary
+      themes: ["accountability", "repair"]
+      associated_values: ["fairness", "care"]
+      usage_context: ["governance", "teaching"]
+      content: "A community maintains a bridge by sharing responsibility and repairing damage openly, preventing hidden decay."
+community:
+  membership_states: ["observer", "participant", "member"]
+  onboarding_steps: ["welcome session", "safety briefing", "values review"]
+  roles:
+    - id: safety_lead
+      name: Safety Lead
+      responsibilities: ["receive reports", "coordinate escalation"]
+    - id: mediator
+      name: Mediator
+      responsibilities: ["facilitate conflict resolution", "document outcomes"]
+  inclusivity_policy: "Open to all who accept consent, non-harm, and respectful participation."
+  conflict_resolution_procedure: "Mediation, then independent review panel, then council vote if needed."
+governance:
+  decision_model: council
+  accountability_mechanisms: ["public minutes", "term limits", "recall votes"]
+  safeguards: ["anti-coercion policy", "independent review panel"]
+  amendment_process: "Two-thirds council vote after public comment period."
+psychology:
+  purpose_vectors:
+    meaning: 6
+    belonging: 8
+    grief: 5
+    discipline: 4
+    hope: 6
+  practices_supported: ["discussion", "mentorship", "service"]
+  boundaries: "No promises of medical or supernatural outcomes."
+  disclaimers: "Participation is voluntary and non-therapeutic."
+safety_policy:
+  prohibited_practices: ["physical harm", "financial coercion", "retaliation"]
+  consent_policy: "Affirmative consent required for all activities."
+  reporting_process: "Anonymous form or direct contact with safety lead."
+  escalation_process: "Independent review panel and documented outcomes."
+  coercion_risk_checklist:
+    - "No threats or penalties for exit"
+    - "No isolation from external relationships"
